@@ -15,10 +15,12 @@
     </div>
 
     <div class="d-flex justify-content-end gap-5">
-
         {{-- aqui é onde passa o metodo update da class PostPolicy --}}
+
+        {{-- botão de editar --}}
         @can('update', $post)
             <a href="#" class="btn btn-primary">Edit post</a>
         @endcan
+
     </div>
 </div>

@@ -9,9 +9,13 @@
             <div class="row">
                 <div class="col">
                     @foreach ($posts as $post)
-                        <x-post-component :post="$post" />
-                        {{-- esses : serve para dizer ao Blade: “O que estou passando aqui é PHP, não uma string literal”. 
-                             Aqui o Blade entende que você está passando a variável PHP $post para dentro da prop post do componente. --}}
+                        {{-- o cod dessa maneria consegue controlar o que pode ser apresentado e o que não pode --}}
+                        {{-- o div so será reinderizado se o can devolver true --}}
+                        @can('view', $post)
+                            <x-post-component :post="$post" />
+                            {{-- esses : serve para dizer ao Blade: “O que estou passando aqui é PHP, não uma string literal”. 
+                            Aqui o Blade entende que você está passando a variável PHP $post para dentro da prop post do componente. --}}
+                        @endcan
                     @endforeach
                 </div>
             </div>
