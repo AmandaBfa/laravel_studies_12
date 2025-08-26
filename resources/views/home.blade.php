@@ -1,5 +1,16 @@
 @extends('layouts.main_layout')
 @section('content')
+
+    @can('create', App\Models\Post::class)
+        <div class="container my-3">
+            <div class="row">
+                <div class="col">
+                    <a href="{{ route('post_create') }}" class="btn btn-primary">Create Post</a>
+                </div>
+            </div>
+        </div>
+    @endcan
+
     @if ($posts->count() == 0)
         <div class="my-5 opacity-50">
             No posts found.

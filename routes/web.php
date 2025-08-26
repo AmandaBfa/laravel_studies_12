@@ -17,6 +17,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/home', [MainController::class, 'index'])->name('home');
     Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    Route::get('/post_create', [MainController::class, 'create'])->name('post_create');
 
     // ja que essas rotas so poderam ser acessiveis ah quem esta autenticado, então ela fica dentro de middleware
     Route::get('/post_update/{id}', [MainController::class, 'update'])->name('post_update');

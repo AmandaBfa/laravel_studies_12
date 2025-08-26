@@ -45,4 +45,17 @@ class MainController extends Controller
             echo "O usuário NÃO pode deletar o post!";
         }
     }
+
+    public function create()
+    {
+        // create post
+
+        // se o user pode ou não criar o post: 
+        if (Auth::user()->can('create', Post::class)) {
+            // esse post serve para pode orientar quem pode realizar o metodo, pq ele pertence a classe dos post, na qual a view nao sabe
+            echo "O usuário pode criar o post!";
+        } else {
+            echo "O usuário NÃO pode criar o post!";
+        }
+    }
 }
