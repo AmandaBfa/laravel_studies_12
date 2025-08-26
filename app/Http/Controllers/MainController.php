@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class MainController extends Controller
@@ -15,5 +16,33 @@ class MainController extends Controller
 
         // return view('home', ['posts' => $posts]);
         return view('home', compact('posts'));
+    }
+
+    public function update($id)
+    {
+        // update post
+
+        $post = Post::find($id);
+
+        // verify if the user is allowed to update the post
+        if (Auth::user()->can('update', $post)) {
+            echo "O usuário pode atualizar o post!";
+        } else {
+            echo "O usuário NÃO pode atualizar o post!";
+        }
+    }
+
+    public function delete($id)
+    {
+        // delete post
+
+        $post = Post::find($id);
+
+        // verify if the user is allowed to delete the post
+        if (Auth::user()->can('delete', $post)) {
+            echo "O usuário pode deletar o post!";
+        } else {
+            echo "O usuário NÃO pode deletar o post!";
+        }
     }
 }

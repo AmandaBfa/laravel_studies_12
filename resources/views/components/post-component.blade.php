@@ -19,12 +19,12 @@
 
         {{-- botão de editar --}}
         @can('update', $post)
-            <a href="#" class="btn btn-primary">Edit post</a>
+            <a href="{{ route('post_update', ['id' => $post->id]) }}" class="btn btn-primary">Edit post</a>
         @endcan
 
         {{-- botão de deletar --}}
         @can('delete', $post)
-            <a href="#" class="btn btn-danger">Delete post</a>
+            <a href="{{ route('post_delete', ['id' => $post->id]) }}" class="btn btn-danger">Delete post</a>
         @endcan
     </div>
 </div>
