@@ -9,4 +9,10 @@ use Illuminate\Foundation\Auth\User as Authenticable;
 class User extends Authenticable
 {
     use HasFactory;
+
+    public function posts()
+    {
+        // pode existir varios posts para uma entidade
+        return $this->hasMany(Post::class);
+    }
 }

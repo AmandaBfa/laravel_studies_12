@@ -1,6 +1,20 @@
 @extends('layouts.main_layout')
 @section('content')
-
-<p class="display-6 text-secondary text-center py-5">CONTENT</p>
-
+    @if ($posts->count() == 0)
+        <div class="my-5 opacity-50">
+            No posts found.
+        </div>
+    @else
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    @foreach ($posts as $post)
+                        <x-post-component :post="$post" />
+                        {{-- esses : serve para dizer ao Blade: “O que estou passando aqui é PHP, não uma string literal”. 
+                             Aqui o Blade entende que você está passando a variável PHP $post para dentro da prop post do componente. --}}
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    @endif
 @endsection
