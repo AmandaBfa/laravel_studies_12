@@ -22,5 +22,9 @@
             <a href="#" class="btn btn-primary">Edit post</a>
         @endcan
 
+        {{-- botão de deletar --}}
+        @can('delete', $post)
+            <a href="#" class="btn btn-danger">Delete post</a>
+        @endcan
     </div>
 </div>

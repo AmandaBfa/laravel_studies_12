@@ -52,7 +52,8 @@ class PostPolicy
      */
     public function delete(User $user, Post $post): bool
     {
-        return true;
+        return $user->role === 'admin';
+        // return $user->id === $post->user_id; <= esse metodo se encaixaria se o requisito fosse que o dono do post poderia deletar seu post (apenas o dele)
     }
 
     /**
