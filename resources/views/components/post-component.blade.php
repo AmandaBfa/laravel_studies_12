@@ -13,4 +13,12 @@
         <h4>{{ $post->title }}</h4>
         <h6>{{ $post->content }}</h6>
     </div>
+
+    <div class="d-flex justify-content-end gap-5">
+
+        {{-- aqui é onde passa o metodo update da class PostPolicy --}}
+        @can('update', $post)
+            <a href="#" class="btn btn-primary">Edit post</a>
+        @endcan
+    </div>
 </div>
