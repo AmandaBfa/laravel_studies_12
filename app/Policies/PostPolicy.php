@@ -5,7 +5,7 @@ namespace App\Policies;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
-
+use Illuminate\Support\Facades\Auth;
 
 // criou uma classe que fica associada aos posts e aos users
 class PostPolicy
@@ -34,10 +34,24 @@ class PostPolicy
      */
     public function create(User $user): bool
     {
-        if ($user->role !== 'visitor') {
-            return true;
-        }
-        return false;
+        // // essa config baseado no perfil do user:
+        // if ($user->role !== 'visitor') {
+        //     return true;     }
+        // return false;
+
+        // get information from database (v1)
+        // return $user->permissions()->where('permission', 'create_post')->exists();
+
+        // get information from database (v2)
+        return $user->permissions->contains('permission', 'create_post');
+
+        // get information from database (v3)
+        // foreach (Auth::user()->permissions as $permission) {
+        //     if ($permission['permission'] == 'create_post') {
+        //         return true;
+        //     }
+        // }
+        // return false;
     }
 
     /**
@@ -47,7 +61,9 @@ class PostPolicy
     public function update(User $user, Post $post): bool
     {
         // vai criar a logica toda que quizer
-        return $user->id === $post->user_id;
+        // return $user->id === $post->user_id;
+
+        return $user->permissions->contains('permission', 'update_post');
     }
 
     /**
@@ -55,8 +71,10 @@ class PostPolicy
      */
     public function delete(User $user, Post $post): bool
     {
-        return $user->role === 'admin';
+        // return $user->role === 'admin';
         // return $user->id === $post->user_id; <= esse metodo se encaixaria se o requisito fosse que o dono do post poderia deletar seu post (apenas o dele)
+
+        return $user->permissions->contains('permission', 'delete_post');
     }
 
     /**
