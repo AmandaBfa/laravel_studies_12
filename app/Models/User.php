@@ -15,4 +15,9 @@ class User extends Authenticatable
         // pode existir varios posts para uma entidade
         return $this->hasMany(Post::class);
     }
+
+    public function permissions()
+    {
+        return $this->hasMany(UsersPermission::class);
+    }
 }
