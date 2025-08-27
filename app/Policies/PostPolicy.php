@@ -11,8 +11,16 @@ use Illuminate\Support\Facades\Auth;
 class PostPolicy
 {
 
-    // ai vem esses metodos (pode ter qualquer outro metodo tambem)
+    public function before(User $user)
+    {
+        if ($user->name === 'SUPER') {
+            return true;
+        }
 
+        return null;
+    }
+
+    // ai vem esses metodos (pode ter qualquer outro metodo tambem)
     /**
      * Determine whether the user can view any models.
      */
